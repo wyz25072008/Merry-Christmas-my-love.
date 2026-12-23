@@ -783,20 +783,6 @@
   </div>
 
   <script>
-    // Nạp ảnh Polaroid bằng encodeURI + fallback nếu file chưa tồn tại
-    const fallbackSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#1e293b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#fde047" font-size="18" font-family="sans-serif">Chạm để đổi ảnh</text></svg>'
-    );
-
-    document.querySelectorAll('.polaroid img[data-src]').forEach(img => {
-      const rawSrc = img.getAttribute('data-src');
-      img.src = encodeURI(rawSrc);
-      img.onerror = () => {
-        if (img.dataset.fallbackApplied) return;
-        img.dataset.fallbackApplied = '1';
-        img.src = fallbackSvg;
-      };
-    });
 
     function openGift() {
       const gift = document.getElementById('introGift');
@@ -1024,7 +1010,6 @@
       if (!file || !activeImgEl) return;
       const reader = new FileReader();
       reader.onload = ev => {
-        activeImgEl.dataset.fallbackApplied = '';
         activeImgEl.src = ev.target.result;
       };
       reader.readAsDataURL(file);
